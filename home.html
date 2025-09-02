@@ -1,0 +1,110 @@
+
+{% extends 'base.html' %}
+{% block title %}Health Solutions{% endblock %}
+{% block content %}
+<!-- Hero Section -->
+<section id="hero" class="hero-section position-relative d-flex align-items-center justify-content-center">
+  <div class="hero-overlay position-absolute top-0 start-0 w-100 h-100" style="background: linear-gradient(120deg,rgba(79,209,139,0.7) 0%,rgba(34,193,195,0.5) 100%); z-index:1;"></div>
+  <div class="text-center position-relative" style="z-index:2;">
+    <h1 class="display-4 fw-bold mb-3" data-aos="fade-up">Welcome to Health Solutions</h1>
+    <p class="lead mb-4" data-aos="fade-up" data-aos-delay="150">Your trusted partner for Nutrition, Fitness, Sleep & Stress management.</p>
+    <div class="mt-4 d-flex justify-content-center gap-3" data-aos="fade-up" data-aos-delay="300">
+      <a href="#chatbot" class="btn btn-health btn-lg shadow">Try Chatbot</a>
+      <a href="#blog" class="btn btn-outline-success btn-lg shadow">Read Blog</a>
+      <a href="#faqs" class="btn btn-outline-secondary btn-lg shadow">FAQs</a>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="container my-5">
+  <div class="row g-4">
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+      <div class="card h-100 text-center shadow-sm">
+        <div class="card-body py-4">
+          <img src="/static/img/nutrition.png" alt="Nutrition" width="64" class="mb-3">
+          <h5 class="card-title mb-2">Nutrition</h5>
+          <p class="card-text">Personalized nutrition tips and healthy recipes to fuel your body.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+      <div class="card h-100 text-center shadow-sm">
+        <div class="card-body py-4">
+          <img src="/static/img/fitness.png" alt="Fitness" width="64" class="mb-3">
+          <h5 class="card-title mb-2">Fitness</h5>
+          <p class="card-text">Workout plans and fitness advice for all levels and goals.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+      <div class="card h-100 text-center shadow-sm">
+        <div class="card-body py-4">
+          <img src="/static/img/sleep.png" alt="Sleep & Stress" width="64" class="mb-3">
+          <h5 class="card-title mb-2">Sleep & Stress</h5>
+          <p class="card-text">Guidance on better sleep and stress management for a balanced life.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Chatbot Section -->
+<section id="chatbot" class="py-5 bg-transparent">
+  <div class="container">
+    <div class="chat-container d-flex flex-column shadow-lg" data-aos="fade-up">
+      <h2 class="mb-3 text-center" data-aos="fade-up">Health Assistant Chatbot</h2>
+      <div id="chat-area" class="flex-grow-1 mb-3" style="overflow-y:auto; min-height:200px; max-height:320px;"></div>
+      <div id="typing-indicator" class="typing-indicator" style="display:none;">
+        <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+      </div>
+      <form id="chat-form" class="chat-input-bar mt-2">
+        <input type="text" id="user-input" class="form-control me-2" placeholder="Type your health question…" autocomplete="off" required>
+        <button class="btn btn-health d-flex align-items-center" type="submit" title="Send"><i class="fa fa-paper-plane"></i></button>
+      </form>
+  <div class="chat-disclaimer">This chatbot is for informational purposes only and does not provide medical advice.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Blog Section -->
+<section id="blog" class="container my-5" style="scroll-margin-top: 90px;">
+  <h2 class="section-heading" data-aos="fade-up">Health Related Blogs</h2>
+  <div class="row g-4">
+    {% for post in posts %}
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+      <div class="card h-100 shadow-sm">
+        <img src="{{ post.image }}" class="card-img-top" alt="{{ post.title }}">
+        <div class="card-body">
+          <h5 class="card-title mb-2">{{ post.title }}</h5>
+          <p class="card-text">{{ post.description }}</p>
+          <a href="#" class="btn btn-health btn-sm mt-2">Read More</a>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section id="faqs" class="container my-5">
+  <h2 class="section-heading" data-aos="fade-up">Frequently Asked Questions</h2>
+  <div class="accordion" id="faqAccordion">
+    {% for faq in faqs %}
+    <div class="accordion-item" data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+      <h2 class="accordion-header d-flex align-items-center gap-2" id="heading{{ loop.index }}">
+        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{ loop.index }}" aria-expanded="false" aria-controls="collapse{{ loop.index }}">
+          <i class="fa fa-question-circle text-success me-2"></i>
+          <span class="fw-bold">{{ faq.question }}</span>
+        </button>
+      </h2>
+      <div id="collapse{{ loop.index }}" class="accordion-collapse collapse" aria-labelledby="heading{{ loop.index }}" data-bs-parent="#faqAccordion">
+        <div class="accordion-body text-muted">
+          {{ faq.answer }}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

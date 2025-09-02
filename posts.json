@@ -1,0 +1,17 @@
+[
+  {
+    "title": "5 Superfoods for Better Health",
+    "image": "/static/img/superfoods.jpg",
+    "description": "Discover the top 5 superfoods that can boost your health and energy levels."
+  },
+  {
+    "title": "Beginner's Guide to Home Workouts",
+    "image": "/static/img/home_workout.jpg",
+    "description": "Start your fitness journey at home with these simple and effective exercises."
+  },
+  {
+    "title": "How to Improve Your Sleep Quality",
+    "image": "/static/img/sleep_tips.jpg",
+    "description": "Tips and tricks to help you get a restful night's sleep and reduce stress."
+  }
+]
